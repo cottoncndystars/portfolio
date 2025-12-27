@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Illustrated Gallery | Portfolio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-cream: #f5f0e6;
+            --color-paper: #fffef9;
+            --color-ink: #1a1a1a;
+            --color-wall: #e8dcc8;
+            --color-wall-dark: #d4c8b4;
+            --color-floor-light: #c9a679;
+            --color-floor-dark: #a68654;
+            --color-ceiling: #f0e8d8;
+
+            --color-teal: #2d7d7d;
+            --color-ochre: #c9a227;
+            --color-crimson: #b33a3a;
+            --color-sage: #7d9a78;
+            --color-plum: #7d5a8c;
+            --color-coral: #e07858;
+            --color-gold: #d4af37;
+            --color-rose: #e85a8f;
+            --color-magenta: #d63384;
+
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        body.night-mode {
+            --color-cream: #1a1815;
+            --color-paper: #f5f0e6;
+            --color-wall: #1a1510;
+            --color-wall-dark: #0f0d0a;
+            --color-ceiling: #151210;
+            --color-floor-light: #3a2a1a;
+            --color-floor-dark: #2a1a0a;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-ink);
+            color: var(--color-ink);
+            overflow-x: hidden;
+            cursor: none;
+            transition: all 0.5s ease;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-ochre);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease, border-color 0.3s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor.hovering {
+            transform: translate(-50%, -50%) scale(2);
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--color-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10001;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #1a1510 0%, #0a0805 100%);
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+            overflow: hidden;
+        }
+
+        .welcome-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(100px);
+            }
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .welcome-text {
+            font-family: var(--font-serif);
+            color: var(--color-paper);
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .welcome-subtitle {
+            font-family: var(--font-sans);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1rem;
+            margin-bottom: 50px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* Gate Container with Bougainvillea */
+        .gate-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Bougainvillea Vines */
+        .bougainvillea {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .bougainvillea-left {
+            left: -120px;
+            top: -80px;
+            transform: scaleX(-1);
+        }
+
+        .bougainvillea-right {
+            right: -120px;
+            top: -80px;
+        }
+
+        .vine {
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(180deg, #2d5a2d 0%, #4a7c4a 50%, #2d5a2d 100%);
+            border-radius: 2px;
+            transform-origin: top center;
+        }
+
+        .flower-cluster {
+            position: absolute;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-2deg);
+            }
+
+            50% {
+                transform: rotate(2deg);
+            }
+        }
+
+        .flower {
+            width: 12px;
+            height: 12px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            animation: bloom 3s ease-in-out infinite;
+        }
+
+        .flower.pink {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+        }
+
+        .flower.magenta {
+            background: linear-gradient(135deg, #e85a8f 0%, #d63384 100%);
+        }
+
+        .flower.purple {
+            background: linear-gradient(135deg, #da70d6 0%, #ba55d3 100%);
+        }
+
+        .flower.white {
+            background: linear-gradient(135deg, #fff 0%, #ffd0e0 100%);
+        }
+
+        @keyframes bloom {
+
+            0%,
+            100% {
+                transform: rotate(-45deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(1.1);
+            }
+        }
+
+        .leaf {
+            width: 15px;
+            height: 8px;
+            background: linear-gradient(90deg, #228b22 0%, #32cd32 50%, #228b22 100%);
+            border-radius: 0 50% 50% 50%;
+            position: absolute;
+        }
+
+        .welcome-door {
+            width: 180px;
+            height: 300px;
+            background: linear-gradient(180deg, #5a4a3a 0%, #3a2a1a 100%);
+            border: 8px solid #6a5a4a;
+            border-radius: 90px 90px 0 0;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow:
+                inset 0 0 50px rgba(0, 0, 0, 0.5),
+                0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-door::before {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 80px 80px 0 0;
+        }
+
+        .welcome-door:hover {
+            transform: scale(1.05);
+            box-shadow:
+                inset 0 0 50px rgba(0, 0, 0, 0.5),
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 100px rgba(212, 175, 55, 0.4);
+        }
+
+        .door-arch {
+            position: absolute;
+            top: -20px;
+            left: -25px;
+            right: -25px;
+            height: 50px;
+            background: linear-gradient(180deg, #7a6a5a 0%, #5a4a3a 100%);
+            border-radius: 120px 120px 0 0;
+            border: 4px solid #8a7a6a;
+            border-bottom: none;
+        }
+
+        .door-window {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(180deg, rgba(255, 248, 220, 0.2) 0%, rgba(255, 248, 220, 0.05) 100%);
+            border-radius: 40px 40px 0 0;
+            border: 3px solid #4a3a2a;
+            overflow: hidden;
+        }
+
+        .door-window::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            border-radius: 37px 37px 0 0;
+        }
+
+        .door-window-light {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(255, 220, 150, 0.4) 0%, transparent 70%);
+            animation: windowGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes windowGlow {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .door-handle {
+            position: absolute;
+            right: 25px;
+            top: 55%;
+            width: 18px;
+            height: 35px;
+            background: linear-gradient(180deg, var(--color-gold) 0%, #b8960c 100%);
+            border-radius: 9px;
+            box-shadow:
+                0 0 20px rgba(212, 175, 55, 0.5),
+                inset 0 2px 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .door-panels {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .door-panel {
+            width: 120px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .welcome-hint {
+            font-family: var(--font-sans);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.8rem;
+            margin-top: 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* Scroll Container */
+        .scroll-container {
+            height: 800vh;
+            position: relative;
+        }
+
+        /* Gallery Viewport */
+        .gallery-viewport {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            perspective: 1500px;
+            perspective-origin: 50% 50%;
+            overflow: hidden;
+            background: linear-gradient(180deg,
+                    var(--color-ceiling) 0%,
+                    var(--color-wall) 30%,
+                    var(--color-wall-dark) 100%);
+            transition: background 0.5s ease;
+        }
+
+        /* Ambient Lighting */
+        .ambient-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 20%, rgba(255, 248, 220, 0.2) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        body.night-mode .ambient-glow {
+            background: radial-gradient(ellipse at 50% 20%, rgba(255, 200, 100, 0.1) 0%, transparent 60%);
+        }
+
+        /* Dust Particles */
+        .dust-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .dust-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 248, 220, 0.6);
+            border-radius: 50%;
+            animation: floatDust 20s infinite linear;
+        }
+
+        @keyframes floatDust {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            95% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* The Corridor */
+        .corridor {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Floor with Marble Pattern */
+        .floor {
+            position: absolute;
+            width: 1200px;
+            height: 8000px;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%) rotateX(90deg) translateZ(-380px);
+            background:
+                repeating-linear-gradient(90deg,
+                    #d4c4a8 0px,
+                    #d4c4a8 150px,
+                    #c4b498 150px,
+                    #c4b498 300px),
+                repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.03) 0px,
+                    rgba(0, 0, 0, 0.03) 150px,
+                    transparent 150px,
+                    transparent 300px);
+            background-blend-mode: multiply;
+        }
+
+        .floor::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.7) 0%,
+                    rgba(0, 0, 0, 0.3) 20%,
+                    transparent 50%);
+        }
+
+        .floor::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.3) 0%,
+                    transparent 20%,
+                    transparent 80%,
+                    rgba(0, 0, 0, 0.3) 100%);
+        }
+
+        body.night-mode .floor {
+            background:
+                repeating-linear-gradient(90deg,
+                    #2a1a0a 0px,
+                    #2a1a0a 150px,
+                    #3a2a1a 150px,
+                    #3a2a1a 300px);
+        }
+
+        /* Ceiling */
+        .ceiling {
+            position: absolute;
+            width: 1200px;
+            height: 8000px;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%) rotateX(-90deg) translateZ(-400px);
+            background: linear-gradient(180deg, var(--color-ceiling) 0%, var(--color-wall) 100%);
+        }
+
+        .ceiling::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent 0px,
+                    transparent 400px,
+                    rgba(0, 0, 0, 0.05) 400px,
+                    rgba(0, 0, 0, 0.05) 410px);
+        }
+
+        /* Walls - Angled for Better Viewing */
+        .wall {
+            position: absolute;
+            width: 8000px;
+            height: 780px;
+            top: 50%;
+            background: linear-gradient(180deg,
+                    var(--color-wall) 0%,
+                    var(--color-wall-dark) 70%,
+                    rgba(0, 0, 0, 0.1) 100%);
+            transform-style: preserve-3d;
+        }
+
+        .wall::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+        }
+
+        /* Wainscoting */
+        .wall::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 160px;
+            background: linear-gradient(180deg,
+                    var(--color-wall-dark) 0%,
+                    rgba(0, 0, 0, 0.15) 100%);
+            border-top: 8px solid rgba(139, 115, 85, 0.4);
+        }
+
+        /* Crown Molding */
+        .wall-molding {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.1) 0%,
+                    transparent 100%);
+            border-bottom: 4px solid rgba(139, 115, 85, 0.3);
+        }
+
+        .wall-left {
+            left: 50%;
+            transform: translateY(-50%) rotateY(85deg) translateZ(-500px);
+        }
+
+        .wall-right {
+            right: 50%;
+            transform: translateY(-50%) rotateY(-85deg) translateZ(-500px);
+        }
+
+        /* Back Wall */
+        .wall-back {
+            position: absolute;
+            width: 1000px;
+            height: 780px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) translateZ(-4500px);
+            background: linear-gradient(180deg,
+                    var(--color-wall) 0%,
+                    var(--color-wall-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wall-back::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+        }
+
+        .wall-back::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 160px;
+            background: linear-gradient(180deg,
+                    var(--color-wall-dark) 0%,
+                    rgba(0, 0, 0, 0.15) 100%);
+            border-top: 8px solid rgba(139, 115, 85, 0.4);
+        }
+
+        /* Ceiling Lights */
+        .ceiling-light {
+            position: absolute;
+            transform-style: preserve-3d;
+        }
+
+        .light-fixture {
+            width: 120px;
+            height: 25px;
+            background: linear-gradient(180deg, #3a3530 0%, #1a1510 100%);
+            border-radius: 6px;
+            position: relative;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .light-bulb {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(255, 248, 220, 0.9) 0%, rgba(255, 220, 150, 0.7) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 220, 150, 0.8);
+        }
+
+        .light-glow {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 400px;
+            background: linear-gradient(180deg,
+                    rgba(255, 248, 220, 0.35) 0%,
+                    rgba(255, 248, 220, 0.1) 40%,
+                    transparent 100%);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+        }
+
+        body.night-mode .light-glow {
+            background: linear-gradient(180deg,
+                    rgba(255, 200, 100, 0.5) 0%,
+                    rgba(255, 200, 100, 0.15) 40%,
+                    transparent 100%);
+        }
+
+        /* Art Frames */
+        .art-frame {
+            position: absolute;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .frame-wrapper {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Frame Wall Recess */
+        .frame-recess {
+            position: absolute;
+            inset: -25px;
+            background: rgba(0, 0, 0, 0.4);
+            transform: translateZ(-15px);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+            border: 3px solid rgba(0, 0, 0, 0.2);
+        }
+
+        /* Frame Spotlight */
+        .frame-spotlight {
+            position: absolute;
+            top: -250px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 300px;
+            background: radial-gradient(ellipse at 50% 100%,
+                    rgba(255, 248, 220, 0.3) 0%,
+                    transparent 70%);
+            pointer-events: none;
+            opacity: 0.9;
+            transition: opacity 0.4s ease;
+        }
+
+        .art-frame:hover .frame-spotlight {
+            opacity: 1;
+        }
+
+        body.night-mode .frame-spotlight {
+            background: radial-gradient(ellipse at 50% 100%,
+                    rgba(255, 200, 100, 0.4) 0%,
+                    transparent 70%);
+        }
+
+        /* Frame Container */
+        .frame-container {
+            position: relative;
+            background: var(--color-paper);
+            box-shadow:
+                0 15px 50px rgba(0, 0, 0, 0.4),
+                0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        /* Ornate Frame Border */
+        .frame-border {
+            position: absolute;
+            inset: 0;
+            border: 25px solid;
+            border-image: linear-gradient(135deg,
+                    #6B5344 0%,
+                    #D4AF37 20%,
+                    #F5D67B 35%,
+                    #D4AF37 50%,
+                    #B8860B 65%,
+                    #D4AF37 80%,
+                    #6B5344 100%) 1;
+            box-shadow:
+                inset 0 0 0 3px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(0, 0, 0, 0.25),
+                0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .art-frame:hover .frame-border {
+            box-shadow:
+                inset 0 0 0 3px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(0, 0, 0, 0.25),
+                0 25px 70px rgba(0, 0, 0, 0.6),
+                0 0 80px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Inner Frame Details */
+        .frame-inner-border {
+            position: absolute;
+            inset: 25px;
+            border: 4px solid rgba(139, 115, 85, 0.4);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Frame Mat */
+        .frame-mat {
+            position: absolute;
+            inset: 35px;
+            background: linear-gradient(145deg, var(--color-cream) 0%, #e8e0d0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Artwork */
+        .artwork {
+            width: calc(100% - 30px);
+            height: calc(100% - 30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .artwork-illustration {
+            width: 100%;
+            height: 55%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Illustration Patterns */
+        .illustration-projects {
+            background: linear-gradient(135deg, var(--color-teal) 0%, #3a9e9e 100%);
+        }
+
+        .illustration-projects::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(45deg, transparent 0px, transparent 15px, rgba(255, 255, 255, 0.08) 15px, rgba(255, 255, 255, 0.08) 30px);
+        }
+
+        .illustration-internships {
+            background: linear-gradient(135deg, var(--color-ochre) 0%, #dbb84a 100%);
+        }
+
+        .illustration-internships::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35) 0%, transparent 50%);
+        }
+
+        .illustration-research {
+            background: linear-gradient(135deg, var(--color-plum) 0%, #9a7aa8 100%);
+        }
+
+        .illustration-research::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255, 255, 255, 0.12) 60deg, transparent 120deg);
+        }
+
+        .illustration-achievements {
+            background: linear-gradient(135deg, var(--color-crimson) 0%, #d45a5a 100%);
+        }
+
+        .illustration-achievements::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.25) 0%, transparent 35%),
+                radial-gradient(circle at 30% 70%, rgba(0, 0, 0, 0.1) 0%, transparent 35%);
+        }
+
+        .illustration-academics {
+            background: linear-gradient(135deg, var(--color-sage) 0%, #9ab894 100%);
+        }
+
+        .illustration-academics::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, 0.12) 49%, rgba(255, 255, 255, 0.12) 51%, transparent 51%),
+                linear-gradient(0deg, transparent 49%, rgba(255, 255, 255, 0.12) 49%, rgba(255, 255, 255, 0.12) 51%, transparent 51%);
+            background-size: 30px 30px;
+        }
+
+        .illustration-hobbies {
+            background: linear-gradient(135deg, var(--color-coral) 0%, #f09878 100%);
+        }
+
+        .illustration-hobbies::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 30%),
+                radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.25) 0%, transparent 30%);
+        }
+
+        .illustration-about {
+            background: linear-gradient(135deg, var(--color-gold) 0%, #b8960c 100%);
+        }
+
+        .illustration-about::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, transparent 60%);
+        }
+
+        .artwork-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(3px 5px 10px rgba(0, 0, 0, 0.35));
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s ease;
+        }
+
+        .art-frame:hover .artwork-icon {
+            transform: scale(1.15) rotate(-3deg);
+        }
+
+        .artwork-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-ink);
+            text-align: center;
+            margin-top: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .artwork-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        /* Museum Plaque */
+        .museum-plaque {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, #d4c4a4 0%, #b4a484 100%);
+            padding: 12px 30px;
+            border: 3px solid #9a8a6a;
+            box-shadow:
+                0 6px 20px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .plaque-title {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #2a2520;
+            letter-spacing: 0.05em;
+        }
+
+        .plaque-info {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            color: #5a5550;
+            margin-top: 4px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* About Frame */
+        .about-frame {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -55%) translateZ(5px);
+            z-index: 10;
+        }
+
+        .about-frame .frame-container {
+            width: 550px;
+            height: 450px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px;
+            height: 100%;
+        }
+
+        .about-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-gold) 0%, #b8960c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            border: 5px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .about-name {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-ink);
+            margin-bottom: 6px;
+        }
+
+        .about-title-text {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .about-bio {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #444;
+            text-align: center;
+            max-width: 420px;
+        }
+
+        .about-links {
+            display: flex;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .about-link {
+            width: 48px;
+            height: 48px;
+            background: var(--color-ink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .about-link:hover {
+            background: var(--color-gold);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Animated Character */
+        .character-container {
+            position: fixed;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 500;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .character-container.hidden {
+            opacity: 0;
+        }
+
+        .character {
+            width: 50px;
+            height: 80px;
+            position: relative;
+        }
+
+        /* Character Body Parts */
+        .char-body {
+            position: absolute;
+            width: 24px;
+            height: 30px;
+            background: linear-gradient(180deg, #4a90d9 0%, #357abd 100%);
+            border-radius: 12px 12px 8px 8px;
+            left: 50%;
+            top: 25px;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .char-head {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(180deg, #ffd5c8 0%, #f5c4b8 100%);
+            border-radius: 50%;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .char-hair {
+            position: absolute;
+            width: 32px;
+            height: 18px;
+            background: linear-gradient(180deg, #4a3728 0%, #3a2718 100%);
+            border-radius: 16px 16px 0 0;
+            left: 50%;
+            top: -2px;
+            transform: translateX(-50%);
+        }
+
+        .char-eyes {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .char-eye {
+            width: 5px;
+            height: 5px;
+            background: #2a1a0a;
+            border-radius: 50%;
+            animation: blink 4s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            95%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            97% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        .char-smile {
+            position: absolute;
+            top: 17px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 4px;
+            border-bottom: 2px solid #c47070;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .char-arm {
+            position: absolute;
+            width: 8px;
+            height: 22px;
+            background: linear-gradient(180deg, #4a90d9 0%, #357abd 100%);
+            border-radius: 4px;
+            top: 28px;
+            transform-origin: top center;
+        }
+
+        .char-arm-left {
+            left: 8px;
+        }
+
+        .char-arm-right {
+            right: 8px;
+        }
+
+        .char-hand {
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #ffd5c8;
+            border-radius: 50%;
+        }
+
+        .char-leg {
+            position: absolute;
+            width: 10px;
+            height: 25px;
+            background: linear-gradient(180deg, #3a5a8a 0%, #2a4a7a 100%);
+            border-radius: 5px;
+            top: 52px;
+            transform-origin: top center;
+        }
+
+        .char-leg-left {
+            left: 14px;
+        }
+
+        .char-leg-right {
+            right: 14px;
+        }
+
+        .char-shoe {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 13px;
+            height: 7px;
+            background: linear-gradient(180deg, #4a3a2a 0%, #3a2a1a 100%);
+            border-radius: 3px 6px 3px 3px;
+        }
+
+        /* Walking Animation */
+        .walking .char-arm-left {
+            animation: armSwingL 0.35s ease-in-out infinite;
+        }
+
+        .walking .char-arm-right {
+            animation: armSwingR 0.35s ease-in-out infinite;
+        }
+
+        .walking .char-leg-left {
+            animation: legSwingL 0.35s ease-in-out infinite;
+        }
+
+        .walking .char-leg-right {
+            animation: legSwingR 0.35s ease-in-out infinite;
+        }
+
+        .walking .char-body {
+            animation: bodyBob 0.175s ease-in-out infinite;
+        }
+
+        .walking .char-head {
+            animation: headBob 0.175s ease-in-out infinite;
+        }
+
+        @keyframes armSwingL {
+
+            0%,
+            100% {
+                transform: rotate(-30deg);
+            }
+
+            50% {
+                transform: rotate(30deg);
+            }
+        }
+
+        @keyframes armSwingR {
+
+            0%,
+            100% {
+                transform: rotate(30deg);
+            }
+
+            50% {
+                transform: rotate(-30deg);
+            }
+        }
+
+        @keyframes legSwingL {
+
+            0%,
+            100% {
+                transform: rotate(-25deg);
+            }
+
+            50% {
+                transform: rotate(25deg);
+            }
+        }
+
+        @keyframes legSwingR {
+
+            0%,
+            100% {
+                transform: rotate(25deg);
+            }
+
+            50% {
+                transform: rotate(-25deg);
+            }
+        }
+
+        @keyframes bodyBob {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-3px);
+            }
+        }
+
+        @keyframes headBob {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-4px);
+            }
+        }
+
+        /* Character Shadow */
+        .char-shadow {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 10px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+        }
+
+        /* Quick Menu */
+        .quick-menu {
+            position: fixed;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quick-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: rgba(26, 21, 16, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+            min-width: 52px;
+            overflow: hidden;
+        }
+
+        .quick-menu-item:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: var(--color-gold);
+            min-width: 240px;
+            padding-left: 18px;
+        }
+
+        .quick-menu-item.active {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--color-gold);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+
+        .quick-menu-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .quick-menu-text {
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .quick-menu-item:hover .quick-menu-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .quick-menu-label {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-paper);
+            white-space: nowrap;
+        }
+
+        .quick-menu-sub {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.5);
+            white-space: nowrap;
+        }
+
+        .quick-menu-key {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.25);
+            padding: 3px 10px;
+            border-radius: 5px;
+            margin-left: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .quick-menu-item:hover .quick-menu-key {
+            opacity: 1;
+        }
+
+        /* Controls */
+        .controls-bar {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .control-btn {
+            width: 48px;
+            height: 48px;
+            background: rgba(26, 21, 16, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .control-btn:hover {
+            background: rgba(212, 175, 55, 0.25);
+            border-color: var(--color-gold);
+            transform: translateY(-3px);
+        }
+
+        .control-btn.active {
+            background: rgba(212, 175, 55, 0.3);
+            border-color: var(--color-gold);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg,
+                    var(--color-teal) 0%,
+                    var(--color-ochre) 33%,
+                    var(--color-crimson) 66%,
+                    var(--color-plum) 100%);
+            z-index: 1001;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Header */
+        .gallery-header {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            text-align: center;
+        }
+
+        .gallery-logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-paper);
+            letter-spacing: -0.02em;
+            text-shadow: 0 3px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .gallery-tagline {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.35em;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 6px;
+        }
+
+        /* Mini Map */
+        .mini-map {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 200px;
+            padding: 14px 18px 18px;
+            background: rgba(26, 21, 16, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+        }
+
+        .mini-map-label {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+
+        .mini-map-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            position: relative;
+            overflow: visible;
+        }
+
+        .mini-map-progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-ochre) 100%);
+            border-radius: 4px;
+            transition: width 0.15s ease;
+        }
+
+        .mini-map-walker {
+            position: absolute;
+            top: 50%;
+            width: 26px;
+            height: 26px;
+            background: var(--color-gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: left 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            box-shadow: 0 3px 12px rgba(212, 175, 55, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Section Indicator */
+        .section-indicator {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .section-indicator.visible {
+            opacity: 1;
+        }
+
+        .section-label {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 6px;
+        }
+
+        .section-name {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-paper);
+            text-shadow: 0 3px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Footsteps */
+        .footsteps {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            pointer-events: none;
+            z-index: 400;
+            overflow: hidden;
+        }
+
+        .footstep {
+            position: absolute;
+            font-size: 0.9rem;
+            opacity: 0;
+            animation: stepFade 1.8s ease-out forwards;
+        }
+
+        @keyframes stepFade {
+            0% {
+                opacity: 0.6;
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.5);
+            }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 5, 0.96);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(25px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            width: 92%;
+            max-width: 950px;
+            max-height: 88vh;
+            background: var(--color-paper);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.9) translateY(30px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(139, 115, 85, 0.3);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .newspaper-header {
+            padding: 40px 50px 30px;
+            border-bottom: 3px solid var(--color-ink);
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-paper) 100%);
+        }
+
+        .newspaper-date {
+            position: absolute;
+            top: 18px;
+            left: 28px;
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            color: #888;
+        }
+
+        .newspaper-edition {
+            position: absolute;
+            top: 18px;
+            right: 28px;
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            color: #888;
+        }
+
+        .newspaper-masthead {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.45em;
+            color: #999;
+            margin-bottom: 14px;
+        }
+
+        .newspaper-title {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--color-ink);
+            margin-bottom: 12px;
+        }
+
+        .newspaper-subtitle {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        .decorative-line {
+            width: 60px;
+            height: 3px;
+            background: var(--color-ink);
+            margin: 20px auto 0;
+        }
+
+        .newspaper-body {
+            padding: 30px 50px 50px;
+            overflow-y: auto;
+            max-height: calc(88vh - 200px);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .content-item {
+            padding: 25px;
+            background: var(--color-cream);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--color-gold);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: top;
+        }
+
+        .content-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .content-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .content-number {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            color: rgba(0, 0, 0, 0.04);
+        }
+
+        .content-item-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-ink);
+            margin-bottom: 8px;
+            padding-right: 35px;
+        }
+
+        .content-item-meta {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .content-item-description {
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .content-tags {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .content-tag {
+            padding: 4px 12px;
+            background: var(--color-ink);
+            color: var(--color-paper);
+            font-family: var(--font-sans);
+            font-size: 0.58rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 48px;
+            height: 48px;
+            background: var(--color-ink);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--color-crimson);
+        }
+
+        .modal-close::before,
+        .modal-close::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 2px;
+            background: var(--color-paper);
+        }
+
+        .modal-close::before {
+            transform: rotate(45deg);
+        }
+
+        .modal-close::after {
+            transform: rotate(-45deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .quick-menu {
+                left: 10px;
+                transform: translateY(-50%) scale(0.8);
+            }
+
+            .mini-map {
+                display: none;
+            }
+
+            .controls-bar {
+                right: 10px;
+                top: 15px;
+            }
+
+            .gallery-header {
+                top: 15px;
+            }
+
+            .gallery-logo {
+                font-size: 1.3rem;
+            }
+
+            .character-container {
+                transform: translateX(-50%) scale(0.75);
+            }
+
+            .modal-content {
+                width: 96%;
+            }
+
+            .newspaper-header {
+                padding: 28px 22px 22px;
+            }
+
+            .newspaper-title {
+                font-size: 2rem;
+            }
+
+            .newspaper-body {
+                padding: 22px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-text {
+                font-size: 2rem;
+            }
+
+            .bougainvillea-left {
+                left: -80px;
+            }
+
+            .bougainvillea-right {
+                right: -80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-pattern"></div>
+        <div class="welcome-content">
+            <div class="welcome-icon">🎨</div>
+            <h1 class="welcome-text">The Illustrated Gallery</h1>
+            <p class="welcome-subtitle">A Creative Portfolio Experience</p>
+
+            <div class="gate-container">
+                <!-- Bougainvillea Left -->
+                <div class="bougainvillea bougainvillea-left" id="bougainvilleaLeft"></div>
+
+                <!-- Bougainvillea Right -->
+                <div class="bougainvillea bougainvillea-right" id="bougainvilleaRight"></div>
+
+                <div class="welcome-door" id="welcomeDoor">
+                    <div class="door-arch"></div>
+                    <div class="door-window">
+                        <div class="door-window-light"></div>
+                    </div>
+                    <div class="door-handle"></div>
+                    <div class="door-panels">
+                        <div class="door-panel"></div>
+                        <div class="door-panel"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="welcome-hint">Click the door to enter</p>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Header -->
+    <header class="gallery-header">
+        <div class="gallery-logo">The Illustrated Gallery</div>
+        <div class="gallery-tagline">Portfolio Experience</div>
+    </header>
+
+    <!-- Quick Menu -->
+    <nav class="quick-menu" id="quickMenu"></nav>
+
+    <!-- Controls -->
+    <div class="controls-bar">
+        <button class="control-btn" id="nightModeBtn" title="Night Mode">🌙</button>
+        <button class="control-btn" id="soundBtn" title="Sound">🔊</button>
+    </div>
+
+    <!-- Mini Map -->
+    <div class="mini-map">
+        <div class="mini-map-label">Gallery Progress</div>
+        <div class="mini-map-track">
+            <div class="mini-map-progress" id="miniMapProgress"></div>
+            <div class="mini-map-walker" id="miniMapWalker">🚶</div>
+        </div>
+    </div>
+
+    <!-- Section Indicator -->
+    <div class="section-indicator" id="sectionIndicator">
+        <div class="section-label">Now Viewing</div>
+        <div class="section-name" id="sectionName">Entrance</div>
+    </div>
+
+    <!-- Animated Character -->
+    <div class="character-container" id="characterContainer">
+        <div class="character" id="character">
+            <div class="char-shadow"></div>
+            <div class="char-leg char-leg-left">
+                <div class="char-shoe"></div>
+            </div>
+            <div class="char-leg char-leg-right">
+                <div class="char-shoe"></div>
+            </div>
+            <div class="char-body"></div>
+            <div class="char-arm char-arm-left">
+                <div class="char-hand"></div>
+            </div>
+            <div class="char-arm char-arm-right">
+                <div class="char-hand"></div>
+            </div>
+            <div class="char-head">
+                <div class="char-hair"></div>
+                <div class="char-eyes">
+                    <div class="char-eye"></div>
+                    <div class="char-eye"></div>
+                </div>
+                <div class="char-smile"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footsteps -->
+    <div class="footsteps" id="footsteps"></div>
+
+    <!-- Main Gallery -->
+    <div class="scroll-container" id="scrollContainer">
+        <div class="gallery-viewport">
+            <div class="ambient-glow"></div>
+            <div class="dust-container" id="dustContainer"></div>
+
+            <div class="corridor" id="corridor">
+                <div class="floor"></div>
+                <div class="ceiling"></div>
+                <div class="wall wall-left">
+                    <div class="wall-molding"></div>
+                </div>
+                <div class="wall wall-right">
+                    <div class="wall-molding"></div>
+                </div>
+                <div class="wall-back" id="wallBack"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"></button>
+            <div class="newspaper-header">
+                <span class="newspaper-date" id="modalDate"></span>
+                <span class="newspaper-edition">Portfolio Edition</span>
+                <div class="newspaper-masthead" id="modalMasthead"></div>
+                <h1 class="newspaper-title" id="modalTitle"></h1>
+                <p class="newspaper-subtitle" id="modalSubtitle"></p>
+                <div class="decorative-line"></div>
+            </div>
+            <div class="newspaper-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ══════════════════════════════════════════════════════════════════
+        //   📝 PERSONALIZATION SECTION - EDIT YOUR CONTENT HERE! 📝
+        // ══════════════════════════════════════════════════════════════════
+
+        const portfolioContent = {
+
+            aboutMe: {
+                avatar: "👨‍💻",
+                name: "Your Name Here",
+                title: "Creative Developer & Designer",
+                bio: "I'm a passionate developer who loves creating beautiful, interactive experiences. With a background in both design and engineering, I bridge the gap between aesthetics and functionality. Welcome to my gallery!",
+                links: [
+                    { icon: "💼", url: "https://linkedin.com/in/yourprofile", label: "LinkedIn" },
+                    { icon: "🐙", url: "https://github.com/yourusername", label: "GitHub" },
+                    { icon: "📧", url: "mailto:your@email.com", label: "Email" },
+                    { icon: "🌐", url: "https://yourwebsite.com", label: "Website" }
+                ]
+            },
+
+            sections: [
+                {
+                    id: "projects",
+                    title: "Projects",
+                    subtitle: "Digital Craftsmanship",
+                    icon: "💻",
+                    color: "teal",
+                    tooltip: "12 Featured Works",
+                    masthead: "The Project Archives",
+                    shortcut: "1",
+                    items: [
+                        { title: "AI-Powered Design System", meta: "React • TypeScript • 2024", description: "A design system using ML to generate UI components automatically.", tags: ["Featured", "Open Source"] },
+                        { title: "E-Commerce Platform", meta: "Next.js • Stripe • 2024", description: "Complete retail platform overhaul with 40% conversion increase.", tags: ["Client Work"] },
+                        { title: "Real-time Collaboration Tool", meta: "WebSocket • Node.js • 2023", description: "Figma-like platform supporting 100+ concurrent users.", tags: ["Startup", "Featured"] },
+                        { title: "Mobile Banking App", meta: "React Native • AWS • 2023", description: "Secure mobile banking for 50,000+ daily active users.", tags: ["Enterprise"] }
+                    ]
+                },
+                {
+                    id: "internships",
+                    title: "Internships",
+                    subtitle: "Professional Journey",
+                    icon: "🏢",
+                    color: "ochre",
+                    tooltip: "Top-Tier Experience",
+                    masthead: "The Career Chronicle",
+                    shortcut: "2",
+                    items: [
+                        { title: "Software Engineer Intern", meta: "Google • Summer 2024", description: "Developed core features for Google Cloud Platform.", tags: ["FAANG"] },
+                        { title: "Product Design Intern", meta: "Airbnb • Summer 2023", description: "Led host onboarding redesign, +25% completion rate.", tags: ["Design", "UX"] },
+                        { title: "Full Stack Developer", meta: "Stripe • Summer 2022", description: "Built internal tools for payments infrastructure.", tags: ["Fintech"] },
+                        { title: "Research Intern", meta: "MIT Media Lab • 2022", description: "Human-computer interaction research on gestures.", tags: ["Research"] }
+                    ]
+                },
+                {
+                    id: "research",
+                    title: "Research",
+                    subtitle: "Academic Discovery",
+                    icon: "🔬",
+                    color: "plum",
+                    tooltip: "5 Publications",
+                    masthead: "The Research Review",
+                    shortcut: "3",
+                    items: [
+                        { title: "Neural Networks for Accessibility", meta: "CHI 2024 • Best Paper Nominee", description: "Deep learning for automatic web accessibility.", tags: ["AI/ML", "Accessibility"] },
+                        { title: "Sustainable Computing", meta: "SIGCHI 2024", description: "Reducing carbon footprint in distributed systems.", tags: ["Sustainability"] },
+                        { title: "Affective Computing in Healthcare", meta: "Nature Digital Medicine • 2023", description: "Emotion recognition for telemedicine outcomes.", tags: ["Healthcare", "AI"] },
+                        { title: "Privacy-Preserving ML", meta: "NeurIPS 2023", description: "Novel federated learning for user privacy.", tags: ["Privacy", "Featured"] }
+                    ]
+                },
+                {
+                    id: "achievements",
+                    title: "Achievements",
+                    subtitle: "Recognition & Honors",
+                    icon: "🏆",
+                    color: "crimson",
+                    tooltip: "Awards & Competitions",
+                    masthead: "The Honors Tribune",
+                    shortcut: "4",
+                    items: [
+                        { title: "Google Code Jam Finalist", meta: "Global Top 100 • 2024", description: "Competed against 30,000+ developers worldwide.", tags: ["Competition"] },
+                        { title: "Forbes 30 Under 30", meta: "Technology • 2024", description: "Recognized for open-source accessibility tools.", tags: ["Recognition"] },
+                        { title: "MIT $100K Winner", meta: "Entrepreneurship • 2023", description: "First place for AI education platform.", tags: ["Startup", "First Place"] },
+                        { title: "ACM ICPC Regionals", meta: "Gold Medal • 2022", description: "Led team to victory in NA regionals.", tags: ["Team Lead"] }
+                    ]
+                },
+                {
+                    id: "academics",
+                    title: "Academics",
+                    subtitle: "Educational Foundation",
+                    icon: "🎓",
+                    color: "sage",
+                    tooltip: "Stanford University",
+                    masthead: "The Academic Quarterly",
+                    shortcut: "5",
+                    items: [
+                        { title: "M.S. Computer Science", meta: "Stanford University • 2024-Present", description: "HCI and Machine Learning focus. GPA: 4.0/4.0", tags: ["Current"] },
+                        { title: "B.S. Computer Science", meta: "MIT • 2020-2024", description: "Summa Cum Laude, Design minor. GPA: 3.95", tags: ["Honors"] },
+                        { title: "Teaching Assistant", meta: "CS50 & Design Thinking", description: "Mentored 200+ students across courses.", tags: ["Leadership"] },
+                        { title: "Study Abroad", meta: "ETH Zürich • Fall 2022", description: "Advanced visualization and graphics.", tags: ["International"] }
+                    ]
+                },
+                {
+                    id: "hobbies",
+                    title: "Hobbies & Skills",
+                    subtitle: "Beyond the Code",
+                    icon: "🎨",
+                    color: "coral",
+                    tooltip: "Art, Music & More",
+                    masthead: "The Personal Gazette",
+                    shortcut: "6",
+                    items: [
+                        { title: "Digital Illustration", meta: "Procreate • Figma", description: "Editorial illustrations and concept art.", tags: ["Creative"] },
+                        { title: "Jazz Piano", meta: "15+ Years", description: "Classical training with jazz improvisation.", tags: ["Music"] },
+                        { title: "Rock Climbing", meta: "V6 Boulder Grade", description: "Outdoor bouldering in Yosemite, Red Rocks.", tags: ["Adventure"] },
+                        { title: "Technical Writing", meta: "Blog • 50K+ Readers", description: "Design systems and accessibility articles.", tags: ["Writing"] }
+                    ]
+                }
+            ]
+        };
+
+        // ══════════════════════════════════════════════════════════════════
+        //   🔧 APPLICATION CODE - NO NEED TO EDIT BELOW 🔧
+        // ══════════════════════════════════════════════════════════════════
+
+        class IllustratedGallery {
+            constructor() {
+                this.initElements();
+                this.state = {
+                    scrollProgress: 0,
+                    maxDepth: 4500,
+                    isWalking: false,
+                    nightMode: false,
+                    currentSection: -1,
+                    lastScrollY: 0
+                };
+                this.init();
+            }
+
+            initElements() {
+                this.corridor = document.getElementById('corridor');
+                this.scrollContainer = document.getElementById('scrollContainer');
+                this.modalOverlay = document.getElementById('modalOverlay');
+                this.progressBar = document.getElementById('progressBar');
+                this.character = document.getElementById('character');
+                this.characterContainer = document.getElementById('characterContainer');
+                this.cursor = document.getElementById('cursor');
+                this.cursorDot = document.getElementById('cursorDot');
+                this.quickMenu = document.getElementById('quickMenu');
+                this.welcomeScreen = document.getElementById('welcomeScreen');
+                this.sectionIndicator = document.getElementById('sectionIndicator');
+                this.sectionName = document.getElementById('sectionName');
+                this.footsteps = document.getElementById('footsteps');
+                this.dustContainer = document.getElementById('dustContainer');
+                this.miniMapProgress = document.getElementById('miniMapProgress');
+                this.miniMapWalker = document.getElementById('miniMapWalker');
+                this.wallBack = document.getElementById('wallBack');
+            }
+
+            init() {
+                this.createBougainvillea();
+                this.createDust();
+                this.createAboutMeFrame();
+                this.createFrames();
+                this.createCeilingLights();
+                this.createQuickMenu();
+                this.setupEvents();
+                this.setupCursor();
+            }
+
+            createBougainvillea() {
+                const colors = ['pink', 'magenta', 'purple', 'white'];
+
+                ['bougainvilleaLeft', 'bougainvilleaRight'].forEach(id => {
+                    const container = document.getElementById(id);
+
+                    // Create main vines
+                    for (let v = 0; v < 4; v++) {
+                        const vine = document.createElement('div');
+                        vine.className = 'vine';
+                        vine.style.cssText = `
+                            height: ${150 + Math.random() * 200}px;
+                            left: ${20 + v * 25}px;
+                            top: 0;
+                            transform: rotate(${-15 + v * 10 + Math.random() * 10}deg);
+                        `;
+                        container.appendChild(vine);
+
+                        // Add flower clusters along vine
+                        const clusterCount = 3 + Math.floor(Math.random() * 4);
+                        for (let c = 0; c < clusterCount; c++) {
+                            const cluster = document.createElement('div');
+                            cluster.className = 'flower-cluster';
+                            cluster.style.cssText = `
+                                left: ${15 + v * 25 + (Math.random() - 0.5) * 20}px;
+                                top: ${30 + c * 50 + Math.random() * 30}px;
+                                animation-delay: ${Math.random() * 2}s;
+                            `;
+
+                            // Add flowers to cluster
+                            const flowerCount = 4 + Math.floor(Math.random() * 5);
+                            for (let f = 0; f < flowerCount; f++) {
+                                const flower = document.createElement('div');
+                                flower.className = `flower ${colors[Math.floor(Math.random() * colors.length)]}`;
+                                flower.style.animationDelay = `${Math.random() * 3}s`;
+                                cluster.appendChild(flower);
+                            }
+
+                            container.appendChild(cluster);
+                        }
+
+                        // Add leaves
+                        const leafCount = 3 + Math.floor(Math.random() * 3);
+                        for (let l = 0; l < leafCount; l++) {
+                            const leaf = document.createElement('div');
+                            leaf.className = 'leaf';
+                            leaf.style.cssText = `
+                                left: ${10 + v * 25 + (Math.random() - 0.5) * 30}px;
+                                top: ${50 + l * 60 + Math.random() * 40}px;
+                                transform: rotate(${-45 + Math.random() * 90}deg);
+                            `;
+                            container.appendChild(leaf);
+                        }
+                    }
+                });
+            }
+
+            createDust() {
+                for (let i = 0; i < 30; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'dust-particle';
+                    p.style.left = `${Math.random() * 100}%`;
+                    p.style.animationDelay = `${Math.random() * 20}s`;
+                    p.style.animationDuration = `${15 + Math.random() * 10}s`;
+                    this.dustContainer.appendChild(p);
+                }
+            }
+
+            createAboutMeFrame() {
+                const about = portfolioContent.aboutMe;
+                const frame = document.createElement('div');
+                frame.className = 'about-frame art-frame';
+                frame.innerHTML = `
+                    <div class="frame-wrapper">
+                        <div class="frame-recess"></div>
+                        <div class="frame-spotlight"></div>
+                        <div class="frame-container">
+                            <div class="frame-border"></div>
+                            <div class="frame-inner-border"></div>
+                            <div class="frame-mat">
+                                <div class="about-content">
+                                    <div class="about-avatar">${about.avatar}</div>
+                                    <h2 class="about-name">${about.name}</h2>
+                                    <p class="about-title-text">${about.title}</p>
+                                    <p class="about-bio">${about.bio}</p>
+                                    <div class="about-links">
+                                        ${about.links.map(link => `
+                                            <a href="${link.url}" target="_blank" class="about-link" title="${link.label}">
+                                                ${link.icon}
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="museum-plaque">
+                            <div class="plaque-title">About the Artist</div>
+                            <div class="plaque-info">${about.title}</div>
+                        </div>
+                    </div>
+                `;
+
+                const links = frame.querySelectorAll('.about-link');
+                links.forEach(link => {
+                    link.addEventListener('mouseenter', () => this.cursor.classList.add('hovering'));
+                    link.addEventListener('mouseleave', () => this.cursor.classList.remove('hovering'));
+                });
+
+                this.wallBack.appendChild(frame);
+            }
+
+            createFrames() {
+                const positions = [
+                    { x: -420, y: -30, z: -600, rotateY: 80 },
+                    { x: 420, y: -30, z: -1000, rotateY: -80 },
+                    { x: -420, y: -30, z: -1600, rotateY: 80 },
+                    { x: 420, y: -30, z: -2000, rotateY: -80 },
+                    { x: -420, y: -30, z: -2600, rotateY: 80 },
+                    { x: 420, y: -30, z: -3000, rotateY: -80 }
+                ];
+
+                portfolioContent.sections.forEach((section, i) => {
+                    const frame = this.createFrame(section, positions[i], i);
+                    this.corridor.appendChild(frame);
+                });
+            }
+
+            createFrame(section, pos, index) {
+                const frame = document.createElement('div');
+                frame.className = 'art-frame';
+                frame.dataset.index = index;
+                frame.dataset.baseRotateY = pos.rotateY;
+
+                frame.style.cssText = `
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%) 
+                               translate3d(${pos.x}px, ${pos.y}px, ${pos.z}px)
+                               rotateY(${pos.rotateY}deg);
+                `;
+
+                frame.innerHTML = `
+                    <div class="frame-wrapper">
+                        <div class="frame-recess"></div>
+                        <div class="frame-spotlight"></div>
+                        <div class="frame-container" style="width: 280px; height: 340px;">
+                            <div class="frame-border"></div>
+                            <div class="frame-inner-border"></div>
+                            <div class="frame-mat">
+                                <div class="artwork">
+                                    <div class="artwork-illustration illustration-${section.id}">
+                                        <span class="artwork-icon">${section.icon}</span>
+                                    </div>
+                                    <h3 class="artwork-title">${section.title}</h3>
+                                    <p class="artwork-subtitle">${section.subtitle}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="museum-plaque">
+                            <div class="plaque-title">${section.title}</div>
+                            <div class="plaque-info">${section.tooltip}</div>
+                        </div>
+                    </div>
+                `;
+
+                // Hover effect - face the user
+                const wrapper = frame.querySelector('.frame-wrapper');
+                const baseRotateY = pos.rotateY;
+
+                frame.addEventListener('mouseenter', () => {
+                    this.cursor.classList.add('hovering');
+                    // Rotate to face user (reduce the angle)
+                    const faceUserAngle = baseRotateY > 0 ? 25 : -25;
+                    wrapper.style.transform = `translateZ(20px) rotateY(${-baseRotateY + faceUserAngle}deg) scale(1.05)`;
+                });
+
+                frame.addEventListener('mouseleave', () => {
+                    this.cursor.classList.remove('hovering');
+                    wrapper.style.transform = '';
+                });
+
+                frame.addEventListener('click', () => this.openModal(section));
+
+                return frame;
+            }
+
+            createCeilingLights() {
+                const positions = [-700, -1400, -2100, -2800, -3500];
+                positions.forEach(z => {
+                    const light = document.createElement('div');
+                    light.className = 'ceiling-light';
+                    light.style.cssText = `
+                        left: 50%;
+                        top: 50%;
+                        transform: translate(-50%, -50%) translate3d(0, -340px, ${z}px);
+                    `;
+                    light.innerHTML = `
+                        <div class="light-fixture">
+                            <div class="light-bulb"></div>
+                            <div class="light-glow"></div>
+                        </div>
+                    `;
+                    this.corridor.appendChild(light);
+                });
+            }
+
+            createQuickMenu() {
+                const aboutItem = document.createElement('div');
+                aboutItem.className = 'quick-menu-item';
+                aboutItem.innerHTML = `
+                    <span class="quick-menu-icon">👤</span>
+                    <div class="quick-menu-text">
+                        <span class="quick-menu-label">About Me</span>
+                        <span class="quick-menu-sub">The Artist</span>
+                    </div>
+                    <span class="quick-menu-key">0</span>
+                `;
+                aboutItem.addEventListener('click', () => this.jumpToSection(-1));
+                aboutItem.addEventListener('mouseenter', () => this.cursor.classList.add('hovering'));
+                aboutItem.addEventListener('mouseleave', () => this.cursor.classList.remove('hovering'));
+                this.quickMenu.appendChild(aboutItem);
+
+                portfolioContent.sections.forEach((section, i) => {
+                    const item = document.createElement('div');
+                    item.className = 'quick-menu-item';
+                    item.dataset.index = i;
+                    item.innerHTML = `
+                        <span class="quick-menu-icon">${section.icon}</span>
+                        <div class="quick-menu-text">
+                            <span class="quick-menu-label">${section.title}</span>
+                            <span class="quick-menu-sub">${section.tooltip}</span>
+                        </div>
+                        <span class="quick-menu-key">${section.shortcut}</span>
+                    `;
+                    item.addEventListener('click', () => this.jumpToSection(i));
+                    item.addEventListener('mouseenter', () => this.cursor.classList.add('hovering'));
+                    item.addEventListener('mouseleave', () => this.cursor.classList.remove('hovering'));
+                    this.quickMenu.appendChild(item);
+                });
+            }
+
+            setupEvents() {
+                document.getElementById('welcomeDoor').addEventListener('click', () => {
+                    this.welcomeScreen.classList.add('hidden');
+                });
+
+                let scrollTimeout;
+                let walkingTimeout;
+
+                window.addEventListener('scroll', () => {
+                    const currentScrollY = window.scrollY;
+                    const scrollDirection = currentScrollY > this.state.lastScrollY ? 1 : -1;
+                    this.state.lastScrollY = currentScrollY;
+
+                    this.handleScroll();
+
+                    // Start walking
+                    this.character.classList.add('walking');
+                    this.state.isWalking = true;
+
+                    clearTimeout(walkingTimeout);
+                    walkingTimeout = setTimeout(() => {
+                        this.character.classList.remove('walking');
+                        this.state.isWalking = false;
+                    }, 200);
+
+                    // Footsteps
+                    if (Math.random() > 0.8) {
+                        this.createFootstep();
+                    }
+                });
+
+                document.getElementById('modalClose').addEventListener('click', () => this.closeModal());
+                this.modalOverlay.addEventListener('click', (e) => {
+                    if (e.target === this.modalOverlay) this.closeModal();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key >= '0' && e.key <= '6') {
+                        this.jumpToSection(parseInt(e.key) - 1);
+                    }
+                    if (e.key === 'Escape') this.closeModal();
+                    if (e.key === 'ArrowDown') { e.preventDefault(); window.scrollBy(0, 150); }
+                    if (e.key === 'ArrowUp') { e.preventDefault(); window.scrollBy(0, -150); }
+                });
+
+                document.getElementById('nightModeBtn').addEventListener('click', () => this.toggleNightMode());
+                document.getElementById('soundBtn').addEventListener('click', () => {
+                    const btn = document.getElementById('soundBtn');
+                    btn.textContent = btn.textContent === '🔊' ? '🔇' : '🔊';
+                });
+            }
+
+            createFootstep() {
+                const step = document.createElement('div');
+                step.className = 'footstep';
+                step.textContent = Math.random() > 0.5 ? '👟' : '👟';
+                step.style.left = `${45 + Math.random() * 10}%`;
+                step.style.bottom = '25px';
+                this.footsteps.appendChild(step);
+                setTimeout(() => step.remove(), 1800);
+            }
+
+            setupCursor() {
+                document.addEventListener('mousemove', (e) => {
+                    this.cursor.style.left = `${e.clientX}px`;
+                    this.cursor.style.top = `${e.clientY}px`;
+                    this.cursorDot.style.left = `${e.clientX}px`;
+                    this.cursorDot.style.top = `${e.clientY}px`;
+                });
+
+                document.querySelectorAll('button, a, .control-btn').forEach(el => {
+                    el.addEventListener('mouseenter', () => this.cursor.classList.add('hovering'));
+                    el.addEventListener('mouseleave', () => this.cursor.classList.remove('hovering'));
+                });
+            }
+
+            handleScroll() {
+                const scrollTop = window.scrollY;
+                const scrollHeight = this.scrollContainer.offsetHeight - window.innerHeight;
+                this.state.scrollProgress = Math.min(Math.max(scrollTop / scrollHeight, 0), 1);
+
+                const translateZ = this.state.scrollProgress * this.state.maxDepth;
+                this.corridor.style.transform = `translateZ(${translateZ}px)`;
+
+                this.progressBar.style.width = `${this.state.scrollProgress * 100}%`;
+                this.miniMapProgress.style.width = `${this.state.scrollProgress * 100}%`;
+                this.miniMapWalker.style.left = `${this.state.scrollProgress * 100}%`;
+
+                this.updateActiveSection();
+            }
+
+            updateActiveSection() {
+                const sectionProgress = this.state.scrollProgress * (portfolioContent.sections.length + 1);
+                const currentSection = Math.floor(sectionProgress) - 1;
+
+                if (currentSection !== this.state.currentSection) {
+                    this.state.currentSection = currentSection;
+
+                    document.querySelectorAll('.quick-menu-item').forEach((item, i) => {
+                        item.classList.toggle('active', i === currentSection + 1);
+                    });
+
+                    if (currentSection >= 0 && currentSection < portfolioContent.sections.length) {
+                        this.sectionName.textContent = portfolioContent.sections[currentSection].title;
+                    } else if (currentSection === -1) {
+                        this.sectionName.textContent = 'Entrance';
+                    } else {
+                        this.sectionName.textContent = 'About Me';
+                    }
+                    this.sectionIndicator.classList.add('visible');
+                }
+            }
+
+            jumpToSection(index) {
+                const targetProgress = (index + 1.5) / (portfolioContent.sections.length + 1);
+                const scrollHeight = this.scrollContainer.offsetHeight - window.innerHeight;
+                window.scrollTo({ top: targetProgress * scrollHeight, behavior: 'smooth' });
+            }
+
+            openModal(section) {
+                const today = new Date().toLocaleDateString('en-US', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                });
+
+                document.getElementById('modalDate').textContent = today;
+                document.getElementById('modalMasthead').textContent = section.masthead;
+                document.getElementById('modalTitle').textContent = section.title;
+                document.getElementById('modalSubtitle').textContent = section.subtitle;
+
+                document.getElementById('modalBody').innerHTML = `
+                    <div class="content-grid">
+                        ${section.items.map((item, i) => `
+                            <div class="content-item">
+                                <span class="content-number">${String(i + 1).padStart(2, '0')}</span>
+                                <h4 class="content-item-title">${item.title}</h4>
+                                <p class="content-item-meta">${item.meta}</p>
+                                <p class="content-item-description">${item.description}</p>
+                                <div class="content-tags">
+                                    ${item.tags.map(tag => `<span class="content-tag">${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                this.modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            closeModal() {
+                this.modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            toggleNightMode() {
+                this.state.nightMode = !this.state.nightMode;
+                document.body.classList.toggle('night-mode', this.state.nightMode);
+                document.getElementById('nightModeBtn').textContent = this.state.nightMode ? '☀️' : '🌙';
+                document.getElementById('nightModeBtn').classList.toggle('active', this.state.nightMode);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => new IllustratedGallery());
+    </script>
+</body>
+
+</html>
